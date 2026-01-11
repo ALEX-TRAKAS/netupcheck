@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"net/http"
+	"os/exec"
 	"time"
 )
 
@@ -33,9 +34,19 @@ func monitorInternet(interval time.Duration) {
 	}
 }
 
+func osPing(address string) {
+	host := address
+	output, err := exec.Command("ping", "-n", "3", host).CombinedOutput()
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(string(output))
+}
+
 func main() {
 
 	go monitorInternet(60 * time.Second)
+	go osPing("google.com")
 
 	select {}
 }
